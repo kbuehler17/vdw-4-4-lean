@@ -97,12 +97,12 @@ review:
 alignment:
   namespace: "Green14"
   statements:
-    - source: "W(4,4) = 35 (Chvatal 1970; the formal-conjectures statement is added alongside Green, 100 open problems, #14)"
+    - source: "W(4,4) = 35 (Chvatal 1970; stated here with definitions copied from formal-conjectures, Green14, related to Green's 100 open problems, #14)"
       lean: "Green14.W_4_4"
       module: "Challenge"
       status: "proved"
       note: >-
-        The Challenge statement is the same as in formal-conjectures. The proof is in Solution via
+        The Challenge reuses the definitions of W and mixedMonoAPGuaranteeSet copied from formal-conjectures. The theorem W_4_4 : W 4 4 = 35 is new: formal-conjectures does not currently contain a W(4,4) statement. The proof is in Solution via
         VdW44.Main (Green14.W_4_4_aux).
 
 acknowledgements: >-
