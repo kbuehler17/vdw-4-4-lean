@@ -12,7 +12,7 @@ arithmetic progression. In the `formal-conjectures` notation this is `Green14.W 
   and `Main` turns that into `W 4 4 = 35`. `AP` is a copy of the arithmetic-progression library from formal-conjectures.
 
 Lower bound: an explicit 2-colouring of `1..34` with no monochromatic 4-term progression.
-Known result: Chvátal, "Some unknown van der Waerden numbers" (1970).
+Known result: Chvátal, "Some unknown van der Waerden numbers" (1970), found by computer search at the University of New Brunswick (p. 31, Google Books snippet view).
 
 Written with AI assistance (an AI agent via Instinct, operated by @Kbuehler17).
 Build: `lake exe cache get && lake build` (Lean v4.35.0-rc2).

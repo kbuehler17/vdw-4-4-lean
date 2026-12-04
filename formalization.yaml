@@ -27,7 +27,7 @@ sources:
     id: "Combinatorial Structures and Their Applications (Gordon and Breach, 1970), 31-33"
     relationship: "formalizes"
     note: >-
-      The value w(2;4,4) = 35 is a known result due to Chvatal (1970). This project re-proves it
+      The value w(2;4,4) = 35 is a known result due to Chvatal (1970), found by computer search at the University of New Brunswick (Chvatal 1970, p. 31, Google Books snippet view). This project re-proves it
       in Lean with its own search procedure and its own correctness proof; it does not translate
       the author's method, code or certificates.
     license: "unknown"
