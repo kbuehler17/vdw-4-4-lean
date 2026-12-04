@@ -1,0 +1,110 @@
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "W(4,4) = 35: a Lean proof of a van der Waerden number"
+  description: >-
+    A Lean 4 proof that the van der Waerden number W(4,4) equals 35: every red/blue
+    colouring of 1..35 contains a red or a blue 4-term arithmetic progression, and an explicit
+    colouring of 1..34 avoids both. The upper
+    bound is an exhaustive search tree (20,351 nodes) whose correctness is proved in Lean
+    and whose 38 leaves are closed by kernel evaluation (decide +kernel).
+  authors:
+    - "Kevin Buehler (GitHub: Kbuehler17), with AI assistance"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Kevin Buehler (GitHub: Kbuehler17)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "11B25"]
+
+sources:
+  - title: "Some unknown van der Waerden numbers"
+    authors:
+      - "Vaclav Chvatal"
+    type: "article"
+    id: "Combinatorial Structures and Their Applications (Gordon and Breach, 1970), 31-33"
+    relationship: "formalizes"
+    note: >-
+      The value w(2;4,4) = 35 is a known result due to Chvatal (1970). This project re-proves it
+      in Lean with its own search procedure and its own correctness proof; it does not translate
+      the author's method, code or certificates.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Ben Green, 100 open problems, Problem 14 (W(3,k))"
+    type: "web post"
+    relationship: "background"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/14.lean"
+    relationship: "other"
+    note: >-
+      The definitions of W and mixedMonoAPGuaranteeSet in Challenge.lean are copied from this
+      file. The statement W_4_4 : W 4 4 = 35 is new: it is not yet in that file, and is the
+      natural W 4 4 instance of the same definitions. Set.IsAPOfLength is
+      copied from FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean in the same repository.
+
+status:
+  scope: >-
+    Formalizes exactly W 4 4 = 35 for the definition W k r = sInf of the set of N such that
+    every 2-colouring of 1..N (colour 0 or 1) has a colour-0 AP of length k or a colour-1 AP
+    of length r. Nothing weaker is proved and no hypotheses are added. The statement is for the
+    two-colour case with both progression lengths equal to 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "An AI agent run through Instinct, acting for the submitter"
+      tool_setup: >-
+        An autonomous AI coding agent with a Lean 4 / Mathlib toolchain wrote the search
+        procedure, the correctness proof, the decomposition into 40 kernel-checked leaves and the
+        packaging. Exact model names were not recorded.
+      cost:
+        wall_time: "under one hour of agent time"
+        spend_usd: "not tracked"
+        hardware: "small cloud sandbox (2 cores, 1 GB RAM), API-only models"
+      prompting_notes: "The AI agent proposed W(4,4) = 35 as a target; the submitter approved the attempt. No proof text was supplied."
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was written by an AI agent. The submitter approved the attempt and approved publication after a plain-English summary of the result. The definitions were copied from
+    formal-conjectures; the statement W 4 4 = 35 was written by the agent from those definitions. Correctness rests on the Lean kernel (and the
+    NanoDa and con-ron kernels via Comparator), not on human reading of the proof terms.
+
+fidelity:
+  divergences: >-
+    None known. The informal result is w(2;4,4) = 35 in the notation of the source, and the formal
+    W 4 4 uses the formal-conjectures definition, which quantifies over all colourings
+    Icc 1 N -> Fin 2 and uses Set.IsAPOfLength (a set is an AP of length l with some first term and
+    difference).
+
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanical checks: lake build succeeds, the theorem depends only on propext, Classical.choice
+    and Quot.sound, and lake comparator accepts Solution against Challenge under the Lean, NanoDa
+    and con-ron kernels. No independent human mathematical review has been performed. The
+    statement was audited by comparison with the formal-conjectures source.
+
+alignment:
+  namespace: "Green14"
+  statements:
+    - source: "W(4,4) = 35 (Chvatal 1970; the formal-conjectures statement is added alongside Green, 100 open problems, #14)"
+      lean: "Green14.W_4_4"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The Challenge statement is the same as in formal-conjectures. The proof is in Solution via
+        VdW44.Main (Green14.W_4_4_aux).
+
+acknowledgements: >-
+  Lean 4, Mathlib and the formal-conjectures project (Google DeepMind) for the statement and AP
+  library. Palomar for the Comparator tooling.

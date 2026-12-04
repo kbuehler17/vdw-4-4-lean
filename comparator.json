@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Green14.W_4_4"],
+  "definition_names": ["Set.IsAPOfLengthWith", "Set.IsAPOfLength", "Green14.mixedMonoAPGuaranteeSet", "Green14.W"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
